@@ -1,0 +1,50 @@
+name: Enterprise CI/CD Pipeline for JobTracker
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+
+    # Backend Setup & Tests
+    - name: Use Node.js for Backend
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18.x'
+    - name: Install Backend Dependencies
+      run: cd server && npm ci
+    - name: Run Backend Tests
+      run: cd server && npm test --if-present
+
+    # Frontend Setup & Tests
+    - name: Use Node.js for Frontend
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18.x'
+    - name: Install Frontend Dependencies
+      run: cd client && npm ci
+    - name: Build Frontend
+      run: cd client && npm run build
+
+  deploy-to-aws:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+    - uses: actions/checkout@v3
+    - name: Deploy to AWS Elastic Beanstalk
+      uses: einaregilsson/beanstalk-deploy@v21
+      with:
+        aws_access_key: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws_secret_key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        application_name: job-tracker-pro
+        environment_name: Jobtrackerpro-env
+        version_label: "job-tracker-${{ github.sha }}"
+        region: us-east-1
+        deployment_package: docker-compose.yml
