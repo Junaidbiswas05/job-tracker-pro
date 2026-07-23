@@ -32,19 +32,19 @@ jobs:
     - name: Build Frontend
       run: cd client && npm run build
 
-  deploy-to-aws:
-    needs: build-and-test
-    runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
-    steps:
-    - uses: actions/checkout@v3
-    - name: Deploy to AWS Elastic Beanstalk
-      uses: einaregilsson/beanstalk-deploy@v21
-      with:
-        aws_access_key: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        aws_secret_key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-        application_name: job-tracker-pro
-        environment_name: Jobtrackerpro-env
-        version_label: "job-tracker-${{ github.sha }}"
-        region: us-east-1
-        deployment_package: docker-compose.yml
+#   deploy-to-aws:
+#     needs: build-and-test
+#     runs-on: ubuntu-latest
+#     if: github.ref == 'refs/heads/main'
+#     steps:
+#     - uses: actions/checkout@v3
+#     - name: Deploy to AWS Elastic Beanstalk
+#       uses: einaregilsson/beanstalk-deploy@v21
+#       with:
+#         aws_access_key: ${{ secrets.AWS_ACCESS_KEY_ID }}
+#         aws_secret_key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+#         application_name: job-tracker-pro
+#         environment_name: Jobtrackerpro-env
+#         version_label: "job-tracker-${{ github.sha }}"
+#         region: us-east-1
+#         deployment_package: docker-compose.yml
