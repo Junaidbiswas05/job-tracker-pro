@@ -1,0 +1,17 @@
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #f4f7f6; color: #333; }
+.container { max-width: 800px; margin: 0 auto; padding: 20px; }
+.card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
+.btn { background: #007bff; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; }
+.btn:hover { background: #0056b3; }
+.btn-danger { background: #dc3545; }
+.btn-danger:hover { background: #c82333; }
+.input-group { display: flex; flex-direction: column; margin-bottom: 15px; }
+.input-group label { margin-bottom: 5px; font-weight: bold; }
+.input-group input, .input-group select { padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.status-badge { padding: 5px 10px; border-radius: 12px; font-size: 0.85em; font-weight: bold; }
+.status-Applied { background: #e0e0e0; color: #333; }
+.status-Interviewing { background: #fff3cd; color: #856404; }
+.status-Rejected { background: #f8d7da; color: #721c24; }
+.status-Offered { background: #d4edda; color: #155724; }
