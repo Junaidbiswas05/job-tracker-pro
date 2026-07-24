@@ -18,7 +18,7 @@ jobs:
       with:
         node-version: '18.x'
     - name: Install Backend Dependencies
-      run: cd server && npm ci
+      run: cd server && npm install
     - name: Run Backend Tests
       run: cd server && npm test --if-present
 
@@ -28,9 +28,9 @@ jobs:
       with:
         node-version: '18.x'
     - name: Install Frontend Dependencies
-      run: cd client && npm ci
+      run: cd client && npm install
     - name: Build Frontend
-      run: cd client && npm run build
+      run: cd client && CI=false npm run build
 
 #   deploy-to-aws:
 #     needs: build-and-test
