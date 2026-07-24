@@ -5,15 +5,17 @@ const fs = require('fs');
 const path = require('path');
 require('dotenv').config();
 
-// AWS S3 Client Initialization
-// Uses credentials from .env
-const s3Client = new S3Client({
-    region: process.env.AWS_REGION || 'ap-south-1',
-    credentials: {
-        accessKeyId: process.env.AWS_ACCESS_KEY_ID || '',
-        secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY || ''
-    }
-});
+let s3Client = null;
+if (process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY) {
+    s3Client = new S3Client({
+        region: process.env.AWS_REGION || 'ap-south-1',
+        credentials: {
+            accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+            secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY
+        }
+    });
+}
+
 
 // Genuine Databricks ETL Pipeline Use Case
 // Cron Job runs at midnight, extracts the data from MongoDB,
