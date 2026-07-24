@@ -36,7 +36,7 @@ const Dashboard = () => {
 
     const fetchApplications = async () => {
         try {
-            const res = await axios.get('http://localhost:5000/api/applications', config);
+            const res = await axios.get(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/applications`, config);
             setApplications(res.data);
         } catch (err) {
             console.error(err);
@@ -51,7 +51,7 @@ const Dashboard = () => {
         e.preventDefault();
         setIsSaving(true);
         try {
-            const res = await axios.put('http://localhost:5000/api/auth/profile', profileData, config);
+            const res = await axios.put(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/auth/profile`, profileData, config);
             setShowProfileModal(false);
             alert(`Profile synced! Fetched ${res.data.profile.leetCodeCount} LeetCode solves and ${res.data.profile.projectsCount} GitHub repos.`);
         } catch (err) {
@@ -67,7 +67,7 @@ const Dashboard = () => {
     const onSubmit = async e => {
         e.preventDefault();
         try {
-            await axios.post('http://localhost:5000/api/applications', formData, config);
+            await axios.post(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/applications`, formData, config);
             fetchApplications();
             setFormData({ companyName: '', role: '', status: 'Applied' });
         } catch (err) {
@@ -101,7 +101,7 @@ const Dashboard = () => {
     const fetchAiInsight = async (app) => {
         setLoadingAi(prev => ({ ...prev, [app._id]: true }));
         try {
-            const res = await axios.post('http://localhost:5000/api/ai/predict', { companyName: app.companyName, role: app.role }, config);
+            const res = await axios.post(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/ai/predict`, { companyName: app.companyName, role: app.role }, config);
             setAiInsights(prev => ({ ...prev, [app._id]: res.data }));
         } catch (err) {
             console.error(err);
